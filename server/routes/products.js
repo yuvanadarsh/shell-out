@@ -54,6 +54,22 @@ router.get("/categories", async (request, response) => {
   }
 });
 
-router.get("/category/:slug");
+router.get("/category/:slug", async (request, response) => {
+  try {
+    const slug = encodeURIComponent(request.params.slug);
+    const apiResponse = await fetch(`${base}/category/${slug}`);
+
+    if (!apiResponse.ok) {
+      console.log("Error, Invalid Response");
+      return response.status(502).json({ error: "DummyJSON request failed" });
+    }
+
+    const data = await apiResponse.json();
+    response.json(data);
+  } catch (e) {
+    console.log("Error Found", e);
+    response.status(500).json({ error: "Server error" });
+  }
+});
 
 router.get("/:id");
