@@ -59,7 +59,7 @@ function Products() {
       <div className="flex flex-wrap gap-4 mb-6">
         <form onSubmit={handleSearch} className="flex gap-2 flex-1 min-w-64">
           <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products..." className="flex-1 border rounded-lg px-3 py-2 bg-white" />
-          <button type="submit" className="bg-[#2f6b3a] text-white px-4 py-2 rounded-lg">
+          <button type="submit" className="bg-primary text-white px-4 py-2 rounded-lg">
             Search
           </button>
         </form>
@@ -75,7 +75,7 @@ function Products() {
       </div>
 
       {loading && <p>Loading...</p>}
-      {error && <p className="text-red-600">{error}</p>}
+      {error && <p className="text-primary">{error}</p>}
       {!loading && !error && products.length === 0 && <p>No products found.</p>}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
