@@ -1,16 +1,26 @@
-import { useEffect, useState } from "react";
-import "./App.css";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Products from "./pages/Products";
+import ProductDetail from "./pages/ProductDetail";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Orders from "./pages/Orders";
 
 function App() {
-  const [message, setMessage] = useState("Loading...");
-
-  useEffect(() => {
-    fetch("/api/hello")
-      .then((response) => response.json())
-      .then((json) => setMessage(json.message));
-  }, []);
-
-  return <h1>{message}</h1>;
+  return (
+    <>
+      <Navbar />
+      <main className="max-w-6xl mx-auto p-6">
+        <Routes>
+          <Route path="/" element={<Products />} />
+          <Route path="/products/:id" element={<ProductDetail />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/orders" element={<Orders />} />
+        </Routes>
+      </main>
+    </>
+  );
 }
 
 export default App;
