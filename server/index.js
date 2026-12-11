@@ -1,6 +1,8 @@
 "use strict";
 
+require("dotenv").config();
 const express = require("express");
+const mongoose = require("mongoose");
 const productsRouter = require("./routes/products");
 
 const app = express();
@@ -14,6 +16,18 @@ app.get("/api/hello", (request, response) => {
 
 app.use("/api/products", productsRouter);
 
-app.listen(portNumber, () => {
-  console.log(`Server running: http://localhost:${portNumber}/api/hello`);
-});
+async function start() {
+  try {
+    await mongoose.connect(process.env.MONGO_CONNECTION_STRING);
+    console.log("Connected to MongoDB");
+
+    app.listen(portNumber, () => {
+      console.log(`Server running: http://localhost:${portNumber}/api/hello`);
+    });
+  } catch (e) {
+    console.log("Could not connect to MongoDB:", e.message);
+    process.exit(1);
+  }
+}
+
+start();
