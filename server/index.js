@@ -16,7 +16,7 @@ app.get("/api/hello", (request, response) => {
 
 app.use("/api/products", productsRouter);
 
-async function start() {
+(async () => {
   try {
     await mongoose.connect(process.env.MONGO_CONNECTION_STRING);
     console.log("Connected to MongoDB");
@@ -28,6 +28,4 @@ async function start() {
     console.log("Could not connect to MongoDB:", e.message);
     process.exit(1);
   }
-}
-
-start();
+})();

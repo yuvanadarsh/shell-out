@@ -22,7 +22,7 @@ router.get("/", async (request, response) => {
 
 router.get("/search", async (request, response) => {
   try {
-    const apiResponse = await fetch(`${base}/search?q=${encodeURIComponent(request.query.q)}`);
+    const apiResponse = await fetch(`${base}/search?q=${request.query.q}`);
 
     if (!apiResponse.ok) {
       console.log("Error, Invalid Response");
@@ -56,8 +56,7 @@ router.get("/categories", async (request, response) => {
 
 router.get("/category/:slug", async (request, response) => {
   try {
-    const slug = encodeURIComponent(request.params.slug);
-    const apiResponse = await fetch(`${base}/category/${slug}`);
+    const apiResponse = await fetch(`${base}/category/${request.params.slug}`);
 
     if (!apiResponse.ok) {
       console.log("Error, Invalid Response");
@@ -74,8 +73,7 @@ router.get("/category/:slug", async (request, response) => {
 
 router.get("/:id", async (request, response) => {
   try {
-    const id = encodeURIComponent(request.params.id);
-    const apiResponse = await fetch(`${base}/${id}`);
+    const apiResponse = await fetch(`${base}/${request.params.id}`);
 
     if (apiResponse.status === 404) {
       return response.status(404).json({ error: "Product not found" });

@@ -42,7 +42,7 @@ function Products() {
     e.preventDefault(); // stop the form from reloading the page
     setCategory("");
     const term = search.trim();
-    showProducts(term ? `/api/products/search?q=${encodeURIComponent(term)}` : "/api/products");
+    showProducts(term ? `/api/products/search?q=${term}` : "/api/products");
   }
 
   function handleCategory(e) {
