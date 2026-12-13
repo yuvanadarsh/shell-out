@@ -7,6 +7,7 @@ const productsRouter = require("./routes/products");
 
 const app = express();
 const portNumber = process.env.PORT || 3000;
+const cartRouter = require("./routes/cart");
 
 app.use(express.json());
 
@@ -15,6 +16,7 @@ app.get("/api/hello", (request, response) => {
 });
 
 app.use("/api/products", productsRouter);
+app.use("/api/cart", cartRouter);
 
 (async () => {
   try {

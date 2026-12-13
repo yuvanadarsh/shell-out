@@ -3,10 +3,21 @@ import { useParams, Link as RouterLink } from "react-router-dom";
 import { getCartId } from "../cartId";
 
 function ProductDetail() {
-  const { id } = useParams();
+  const { id } = useParams(); // the :id from /products/:id
   const [product, setProduct] = useState(null);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+
+  // Re-runs whenever the id in the URL changes
+  useEffect(() => {
+    fetch(`/api/products/${id}`)
+      .then((res) => {
+        if (!res.ok) throw new Error();
+        return res.json();
+      })
+      .then(setProduct)
+      .catch(() => setError("Product not found."));
+  }, [id]);
 
   function handleAddToCart() {
     fetch(`/api/cart/${getCartId()}/items`, {
@@ -20,17 +31,6 @@ function ProductDetail() {
       })
       .catch(() => setMessage("Could not add to cart."));
   }
-
-  // Re-runs whenever the id in the URL changes
-  useEffect(() => {
-    fetch(`/api/products/${id}`)
-      .then((res) => {
-        if (!res.ok) throw new Error();
-        return res.json();
-      })
-      .then(setProduct)
-      .catch(() => setError("Product not found."));
-  }, [id]);
 
   if (error) return <p className="text-primary">{error}</p>;
   if (!product) return <p>Loading...</p>;
