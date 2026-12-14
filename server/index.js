@@ -8,6 +8,7 @@ const productsRouter = require("./routes/products");
 const app = express();
 const portNumber = process.env.PORT || 3000;
 const cartRouter = require("./routes/cart");
+const ordersRouter = require("./routes/orders");
 
 app.use(express.json());
 
