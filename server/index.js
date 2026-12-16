@@ -22,6 +22,16 @@ app.use("/api/orders", ordersRouter);
 
 const path = require("path");
 
+// Serve the built React app: had to research how to do this
+// Source: https://www.digitalocean.com/community/tutorials/nodejs-how-to-use__dirname
+const distPath = path.join(__dirname, "../client/dist");
+app.use(express.static(distPath));
+
+// random url routes to main page
+app.get("/{*splat}", (request, response) => {
+  response.sendFile(path.join(distPath, "index.html"));
+});
+
 (async () => {
   try {
     await mongoose.connect(process.env.MONGO_CONNECTION_STRING);
