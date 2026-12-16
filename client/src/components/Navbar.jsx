@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-function Navbar() {
+function NavBar() {
   const linkClass = ({ isActive }) => (isActive ? "font-bold underline" : "hover:underline");
 
   return (
@@ -25,4 +25,4 @@ function Navbar() {
   );
 }
 
-export default Navbar;
+export default NavBar;
