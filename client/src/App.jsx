@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/NavBar.jsx";
+import NavBar from "./components/NavBar.jsx";
 import Products from "./pages/Products.jsx";
 import ProductDetail from "./pages/ProductDetail.jsx";
 import Cart from "./pages/Cart.jsx";
@@ -9,7 +9,7 @@ import Orders from "./pages/Orders.jsx";
 function App() {
   return (
     <>
-      <Navbar />
+      <NavBar />
       <main className="max-w-6xl mx-auto p-6">
         <Routes>
           <Route path="/" element={<Products />} />
