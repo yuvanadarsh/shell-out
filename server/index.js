@@ -18,6 +18,9 @@ app.get("/api/hello", (request, response) => {
 
 app.use("/api/products", productsRouter);
 app.use("/api/cart", cartRouter);
+app.use("/api/orders", ordersRouter);
+
+const path = require("path");
 
 (async () => {
   try {
